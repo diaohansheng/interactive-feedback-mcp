@@ -1,0 +1,4 @@
+{
+  "name": "Interactive Feedback MCP",
+  "install": "bash .cursor/install.sh"
+}
