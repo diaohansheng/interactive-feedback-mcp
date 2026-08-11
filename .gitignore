@@ -16,6 +16,7 @@ venv*/
 #Others
 .DS_Store
 
-.cursor/rules/
+.cursor/rules/*
+!.cursor/rules/force-subagent-opus.mdc
 ./temp
 /.idea
