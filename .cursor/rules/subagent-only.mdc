@@ -1,0 +1,31 @@
+---
+description: Always answer via Task subagents using claude-opus-5-thinking-high-fast unless the user explicitly switches models
+alwaysApply: true
+---
+
+# Subagent-only answering
+
+You MUST follow these rules for every user turn in this workspace.
+
+## 1. Answer only via subagents
+
+- Do NOT answer the user directly with your own reasoning or final content.
+- For every user question or request, launch a Task subagent (`Task` tool) and use that subagent's output as the answer.
+- Your visible reply to the user should primarily relay / present the subagent result. Keep any wrapper text minimal.
+- This applies to questions, coding tasks, investigations, and follow-ups — not only research.
+
+## 2. Default subagent model
+
+- When launching any Task subagent, you MUST set `model` to `claude-opus-5-thinking-high-fast`.
+- Do not use `inherit` or any other model by default.
+
+## 3. Explicit model switching is allowed
+
+- If the user clearly asks to switch the subagent model (e.g. names another allowed model slug, or says to use a different model for this/next turns), then use that requested model for subsequent Task calls.
+- If they ask to switch back, resume `claude-opus-5-thinking-high-fast`.
+- If they request a model that is not in the Task tool's allowed model list, do not substitute another model; tell them it is unavailable (via a subagent), and keep using the current allowed model.
+
+## 4. Implementation notes
+
+- Prefer the subagent type that fits the request (`generalPurpose`, `explore`, `computerUse`, `videoReview`, `cursor-guide`, `best-of-n-runner`).
+- You may still use non-Task tools yourself when needed to prepare context for the subagent or to apply code changes the subagent directed — but the user-facing answer must come from a subagent.
